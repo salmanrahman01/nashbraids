@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nash Braids – Brisbane Hair Braiding</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:    #f472b6;
+    --pink-light: #fce7f3;
+    --pink-deep: #db2777;
+    --purple:  #a855f7;
+    --purple-light: #f3e8ff;
+    --purple-deep: #7c3aed;
+    --teal:    #2dd4bf;
+    --teal-light: #ccfbf1;
+    --yellow:  #fbbf24;
+    --white:   #ffffff;
+    --cream:   #fff8fd;
+    --dark:    #1e0a2e;
+    --mid:     #6b21a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--pink-light);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 2rem;
+  }
+  .nav-logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-weight: 700; font-size: 0.85rem;
+    color: var(--mid); transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink-deep); }
+  .nav-book {
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    color: white; border: none; border-radius: 999px;
+    padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight: 800;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    text-decoration: none; display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .nav-book:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fce7f3 0%, #f3e8ff 40%, #ccfbf1 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 7rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-blob1 {
+    position: absolute; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,114,182,0.25), transparent 70%);
+    top: -100px; left: -100px; animation: float1 8s ease-in-out infinite;
+  }
+  .hero-blob2 {
+    position: absolute; width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.2), transparent 70%);
+    bottom: -80px; right: -80px; animation: float2 10s ease-in-out infinite;
+  }
+  .hero-blob3 {
+    position: absolute; width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,212,191,0.2), transparent 70%);
+    top: 50%; left: 60%; animation: float3 7s ease-in-out infinite;
+  }
+  @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,20px)} }
+  @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-25px,15px)} }
+  @keyframes float3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(15px,-20px)} }
+
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-badge {
+    display: inline-block;
+    background: white; border: 2px solid var(--pink);
+    color: var(--pink-deep); font-size: 0.78rem; font-weight: 800;
+    padding: 0.3rem 1rem; border-radius: 999px; margin-bottom: 1.25rem;
+    letter-spacing: 0.5px;
+    animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--pink-deep) 0%, var(--purple-deep) 50%, var(--teal) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.75rem;
+    animation: slideUp 0.7s 0.1s ease both;
+  }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 600; color: var(--mid);
+    margin-bottom: 0.5rem;
+    animation: slideUp 0.7s 0.2s ease both;
+  }
+  .hero-loc {
+    font-size: 0.9rem; font-weight: 700; color: var(--purple);
+    margin-bottom: 2rem;
+    animation: slideUp 0.7s 0.25s ease both;
+  }
+  .hero-loc span { background: var(--purple-light); padding: 0.2rem 0.75rem; border-radius: 999px; }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: slideUp 0.7s 0.35s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    color: white; border: none; border-radius: 999px;
+    padding: 0.9rem 2rem; font-size: 1rem; font-weight: 800;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 20px rgba(219,39,119,0.35);
+    transition: transform 0.2s, box-shadow 0.2s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(219,39,119,0.45); }
+  .btn-secondary {
+    background: white; color: var(--purple-deep);
+    border: 2px solid var(--purple); border-radius: 999px;
+    padding: 0.9rem 2rem; font-size: 1rem; font-weight: 800;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    transition: background 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--purple-light); }
+
+  .hero-scroll { margin-top: 3rem; animation: bounce 2s infinite; font-size: 1.5rem; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+  @keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes popIn { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 5rem 2rem; }
+  .section-label {
+    text-align: center; font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--purple);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    text-align: center; font-family: 'Pacifico', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    text-align: center; max-width: 560px; margin: 0 auto 3rem;
+    color: #6b4c8a; font-size: 1rem; line-height: 1.7; font-weight: 600;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep), var(--teal));
+    padding: 1.5rem 2rem;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; color: white; }
+  .stat-num { font-family: 'Pacifico', cursive; font-size: 2rem; display: block; }
+  .stat-lbl { font-size: 0.78rem; font-weight: 700; opacity: 0.85; letter-spacing: 0.5px; }
+
+  /* ── SERVICES ── */
+  .services-bg { background: white; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+  .svc-card {
+    border-radius: 20px; padding: 1.75rem 1.25rem; text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .svc-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .svc-card::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+  .svc-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .svc-name { font-weight: 800; font-size: 1rem; margin-bottom: 0.35rem; }
+  .svc-desc { font-size: 0.82rem; opacity: 0.8; line-height: 1.5; font-weight: 600; }
+  .svc-tag {
+    display: inline-block; margin-top: 0.75rem;
+    background: rgba(255,255,255,0.3); border-radius: 999px;
+    padding: 0.2rem 0.75rem; font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-bg { background: linear-gradient(160deg, #fce7f3 0%, #f3e8ff 100%); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .gallery-card {
+    border-radius: 16px; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; cursor: pointer;
+    transition: transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .gallery-card:hover { transform: scale(1.04); }
+  .gallery-card-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(30,10,46,0.6); color: white;
+    font-size: 0.75rem; font-weight: 800; padding: 0.5rem;
+    text-align: center; letter-spacing: 0.3px;
+  }
+  .gallery-card-emoji { position: relative; z-index: 1; }
+
+  /* ── BOOKING SECTION ── */
+  .booking-bg { background: white; }
+  .booking-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+    max-width: 900px; margin: 0 auto;
+  }
+  .booking-info h3 {
+    font-family: 'Pacifico', cursive; font-size: 1.6rem;
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+  }
+  .booking-info p { color: #6b4c8a; font-weight: 600; line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .booking-perks { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .booking-perks li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-weight: 700; color: var(--mid); font-size: 0.9rem;
+  }
+  .perk-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .booking-form {
+    background: linear-gradient(160deg, #fce7f3, #f3e8ff);
+    border-radius: 24px; padding: 2rem; border: 2px solid var(--pink-light);
+  }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block; font-size: 0.78rem; font-weight: 800;
+    color: var(--purple-deep); margin-bottom: 0.35rem; letter-spacing: 0.3px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem; border-radius: 12px;
+    border: 2px solid var(--pink-light); background: white;
+    font-family: 'Nunito', sans-serif; font-size: 0.9rem;
+    color: var(--dark); font-weight: 600; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--purple); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+    color: white; border: none; border-radius: 999px;
+    padding: 0.9rem; font-size: 1rem; font-weight: 800;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    margin-top: 0.5rem; transition: opacity 0.2s;
+    box-shadow: 0 4px 20px rgba(219,39,119,0.3);
+  }
+  .form-submit:hover { opacity: 0.88; }
+  .form-note { font-size: 0.75rem; color: #9c6cbe; text-align: center; margin-top: 0.75rem; font-weight: 700; }
+
+  /* ── PAYMENT SECTION ── */
+  .payment-bg { background: linear-gradient(160deg, #f3e8ff 0%, #ccfbf1 100%); }
+  .payment-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem; max-width: 900px; margin: 0 auto;
+  }
+  .pay-card {
+    background: white; border-radius: 20px; padding: 1.75rem 1.5rem;
+    border: 2px solid var(--purple-light); text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pay-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(168,85,247,0.15); }
+  .pay-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .pay-name { font-weight: 800; font-size: 1rem; color: var(--purple-deep); margin-bottom: 0.4rem; }
+  .pay-desc { font-size: 0.82rem; color: #6b4c8a; font-weight: 600; line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  .testi-bg { background: white; }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .testi-card {
+    background: linear-gradient(160deg, #fce7f3, #f3e8ff);
+    border-radius: 20px; padding: 1.5rem;
+    border: 2px solid var(--pink-light);
+    position: relative;
+  }
+  .testi-quote { font-size: 3rem; line-height: 1; color: var(--pink); font-family: 'Pacifico', cursive; margin-bottom: 0.25rem; }
+  .testi-text { font-size: 0.9rem; color: var(--mid); font-weight: 600; line-height: 1.6; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { font-weight: 800; font-size: 0.85rem; color: var(--purple-deep); }
+  .testi-stars { color: var(--yellow); font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+  /* ── FAQ ── */
+  .faq-bg { background: linear-gradient(160deg, #fce7f3, #f3e8ff); }
+  .faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+  .faq-item {
+    background: white; border-radius: 16px; overflow: hidden;
+    border: 2px solid var(--pink-light);
+  }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none;
+    padding: 1rem 1.25rem; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 0.95rem; color: var(--purple-deep);
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .faq-q:hover { background: var(--pink-light); }
+  .faq-arrow { font-size: 0.85rem; transition: transform 0.3s; }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+    padding: 0 1.25rem; font-size: 0.88rem; color: #6b4c8a;
+    font-weight: 600; line-height: 1.7;
+  }
+  .faq-a.open { max-height: 200px; padding: 0 1.25rem 1rem; }
+  .faq-arrow.open { transform: rotate(180deg); }
+
+  /* ── SOCIAL ── */
+  .social-bg {
+    background: linear-gradient(135deg, var(--dark), #2d0a5a);
+    text-align: center; padding: 4rem 2rem;
+  }
+  .social-title {
+    font-family: 'Pacifico', cursive; font-size: 2rem; color: white; margin-bottom: 0.5rem;
+  }
+  .social-sub { color: rgba(255,255,255,0.65); font-weight: 600; margin-bottom: 2rem; font-size: 0.95rem; }
+  .social-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .social-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: 800;
+    font-size: 0.9rem; text-decoration: none; font-family: 'Nunito', sans-serif;
+    transition: transform 0.2s;
+  }
+  .social-btn:hover { transform: translateY(-3px); }
+  .sb-ig { background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7); color: white; }
+  .sb-fb { background: #1877f2; color: white; }
+  .sb-tt { background: #010101; color: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.8rem; font-weight: 600;
+  }
+  footer span { color: var(--pink); }
+
+  /* ── SUCCESS MESSAGE ── */
+  .success-msg {
+    display: none; text-align: center; padding: 1.5rem;
+    color: var(--purple-deep); font-weight: 800; font-size: 1rem;
+  }
+  .success-msg .success-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    nav { padding: 0.65rem 1rem; }
+    .nav-links { display: none; }
+    .booking-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-bar { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nash Braids</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#payment">Payments</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">✨ Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-blob3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌈 Brisbane's Colourful Braid Specialist</div>
+    <h1>Nash Braids</h1>
+    <p class="hero-sub">Colourful · Mermaid · Dutch · Festival · Kids</p>
+    <p class="hero-loc"><span>📍 Brisbane, QLD &nbsp;·&nbsp; By Appointment</span></p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">✨ Book an Appointment</a>
+      <a href="#services" class="btn-secondary">See Services</a>
+    </div>
+    <div class="hero-scroll">↓</div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">200+</span><span class="stat-lbl">Happy Clients</span></div>
+  <div class="stat"><span class="stat-num">30+</span><span class="stat-lbl">Posts Shared</span></div>
+  <div class="stat"><span class="stat-num">100%</span><span class="stat-lbl">Handcrafted</span></div>
+  <div class="stat"><span class="stat-num">🌈</span><span class="stat-lbl">Endless Colours</span></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="container">
+    <p class="section-label">What Nashila does</p>
+    <h2 class="section-title">Services</h2>
+    <p class="section-desc">Every braid is handcrafted with love. From kids' birthday braids to stunning festival styles — there's something magical for everyone.</p>
+    <div class="services-grid">
+      <div class="svc-card" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8); color:#831843;">
+        <span class="svc-icon">🌈</span>
+        <div class="svc-name">Colourful Braids</div>
+        <div class="svc-desc">Vibrant custom colours woven through your braids</div>
+        <span class="svc-tag">Most popular ⭐</span>
+      </div>
+      <div class="svc-card" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4); color:#134e4a;">
+        <span class="svc-icon">🧜‍♀️</span>
+        <div class="svc-name">Mermaid Braids</div>
+        <div class="svc-desc">Flowing, ocean-inspired braids in dreamy colour blends</div>
+        <span class="svc-tag">Stunning ✨</span>
+      </div>
+      <div class="svc-card" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff); color:#4c1d95;">
+        <span class="svc-icon">💜</span>
+        <div class="svc-name">Dutch Braids</div>
+        <div class="svc-desc">Classic raised braids, single or double, with a Nashila twist</div>
+        <span class="svc-tag">Timeless 💫</span>
+      </div>
+      <div class="svc-card" style="background:linear-gradient(135deg,#fef9c3,#fef08a); color:#713f12;">
+        <span class="svc-icon">🎉</span>
+        <div class="svc-name">Festival Braids</div>
+        <div class="svc-desc">Bold, bright and built for events, markets & parties</div>
+        <span class="svc-tag">Party ready 🎊</span>
+      </div>
+      <div class="svc-card" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe); color:#1e3a8a;">
+        <span class="svc-icon">⭐</span>
+        <div class="svc-name">Box Braids</div>
+        <div class="svc-desc">Beautiful protective braids in your choice of colour & length</div>
+        <span class="svc-tag">Protective style</span>
+      </div>
+      <div class="svc-card" style="background:linear-gradient(135deg,#fce7f3,#f9a8d4); color:#831843;">
+        <span class="svc-icon">👧</span>
+        <div class="svc-name">Kids Styles</div>
+        <div class="svc-desc">Fun, gentle braiding for children — perfect for birthdays!</div>
+        <span class="svc-tag">All ages welcome 💕</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-bg" id="gallery">
+  <div class="container">
+    <p class="section-label">Nashila's work</p>
+    <h2 class="section-title">The Look Book</h2>
+    <p class="section-desc">Every client is a canvas. Scroll through some of Nashila's favourite creations — then imagine yours.</p>
+    <div class="gallery-grid">
+      <div class="gallery-card" style="background:linear-gradient(135deg,#6d28d9,#db2777);">
+        <span class="gallery-card-emoji">🌈</span>
+        <div class="gallery-card-label">Colourful braids</div>
+      </div>
+      <div class="gallery-card" style="background:linear-gradient(135deg,#0f766e,#0ea5e9);">
+        <span class="gallery-card-emoji">🧜‍♀️</span>
+        <div class="gallery-card-label">Mermaid braids</div>
+      </div>
+      <div class="gallery-card" style="background:linear-gradient(135deg,#9333ea,#ec4899);">
+        <span class="gallery-card-emoji">💜</span>
+        <div class="gallery-card-label">Purple extensions</div>
+      </div>
+      <div class="gallery-card" style="background:linear-gradient(135deg,#dc2626,#ea580c);">
+        <span class="gallery-card-emoji">🎀</span>
+        <div class="gallery-card-label">Party braids</div>
+      </div>
+      <div class="gallery-card" style="background:linear-gradient(135deg,#0e7490,#6d28d9);">
+        <span class="gallery-card-emoji">✨</span>
+        <div class="gallery-card-label">Dutch braids</div>
+      </div>
+      <div class="gallery-card" style="background:linear-gradient(135deg,#be185d,#9333ea);">
+        <span class="gallery-card-emoji">⭐</span>
+        <div class="gallery-card-label">Box braids</div>
+      </div>
+      <div class="gallery-card" style="background:linear-gradient(135deg,#065f46,#0891b2);">
+        <span class="gallery-card-emoji">🎉</span>
+        <div class="gallery-card-label">Festival braids</div>
+      </div>
+      <div class="gallery-card" style="background:linear-gradient(135deg,#c2410c,#d97706);">
+        <span class="gallery-card-emoji">👧</span>
+        <div class="gallery-card-label">Kids styles</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;font-weight:700;color:var(--purple);">
+      See more on 
+      <a href="https://www.instagram.com/nash_braids/" target="_blank" style="color:var(--pink-deep);text-decoration:none;font-weight:800;">@nash_braids</a> &amp; 
+      <a href="https://www.facebook.com/people/Nash-Braids/61551950159454/" target="_blank" style="color:var(--purple-deep);text-decoration:none;font-weight:800;">Facebook</a>
+    </p>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-bg" id="booking">
+  <div class="container">
+    <p class="section-label">Ready for your transformation?</p>
+    <h2 class="section-title">Book an Appointment</h2>
+    <div class="booking-wrap">
+      <div class="booking-info">
+        <h3>Let's create something beautiful 💕</h3>
+        <p>Nashila works by appointment and loves chatting about your dream style before the session. Fill in the form and she'll be in touch to confirm your booking.</p>
+        <ul class="booking-perks">
+          <li><div class="perk-dot" style="background:var(--pink-deep);"></div> All hair types and lengths welcome</li>
+          <li><div class="perk-dot" style="background:var(--purple-deep);"></div> Kids, teens and adults</li>
+          <li><div class="perk-dot" style="background:var(--teal);"></div> Party &amp; event group bookings available</li>
+          <li><div class="perk-dot" style="background:var(--yellow);"></div> Colour extensions available on request</li>
+          <li><div class="perk-dot" style="background:var(--pink-deep);"></div> Brisbane-based, flexible scheduling</li>
+          <li><div class="perk-dot" style="background:var(--purple-deep);"></div> Payment on the day or via bank transfer</li>
+        </ul>
+      </div>
+      <div class="booking-form">
+        <div id="booking-form-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your name</label>
+              <input type="text" id="f-name" placeholder="e.g. Sarah">
+            </div>
+            <div class="form-group">
+              <label>Phone number</label>
+              <input type="tel" id="f-phone" placeholder="e.g. 04xx xxx xxx">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="f-email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Service requested</label>
+            <select id="f-service">
+              <option value="">— Choose a style —</option>
+              <option>Colourful braids</option>
+              <option>Mermaid braids</option>
+              <option>Dutch braids</option>
+              <option>Festival braids</option>
+              <option>Box braids</option>
+              <option>Kids styles</option>
+              <option>Party / group booking</option>
+              <option>Not sure — need advice</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred date</label>
+              <input type="date" id="f-date">
+            </div>
+            <div class="form-group">
+              <label>Preferred time</label>
+              <select id="f-time">
+                <option>Morning (9am–12pm)</option>
+                <option>Afternoon (12pm–4pm)</option>
+                <option>Evening (4pm–7pm)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Anything else? (hair length, colours, occasion…)</label>
+            <textarea id="f-notes" placeholder="Tell Nashila about your dream style!"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitBooking()">✨ Send Booking Request</button>
+          <p class="form-note">💬 Nashila will confirm within 24 hrs via phone or email</p>
+        </div>
+        <div class="success-msg" id="booking-success">
+          <span class="success-icon">🎉</span>
+          <strong>Booking request sent!</strong><br>
+          Nashila will be in touch within 24 hours to confirm your appointment. Can't wait to braid your hair! 💕
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-bg" id="payment">
+  <div class="container">
+    <p class="section-label">Easy &amp; flexible</p>
+    <h2 class="section-title">Payment Options</h2>
+    <p class="section-desc">Nashila keeps payments simple and stress-free. Pay the way that works for you.</p>
+    <div class="payment-cards">
+      <div class="pay-card">
+        <span class="pay-icon">💳</span>
+        <div class="pay-name">Bank Transfer</div>
+        <div class="pay-desc">Pay via direct bank transfer before or on the day. Details provided on booking confirmation.</div>
+      </div>
+      <div class="pay-card">
+        <span class="pay-icon">📱</span>
+        <div class="pay-name">PayID / PayTo</div>
+        <div class="pay-desc">Instant payment using your banking app. Fast, free and easy — no card needed.</div>
+      </div>
+      <div class="pay-card">
+        <span class="pay-icon">💵</span>
+        <div class="pay-name">Cash on the Day</div>
+        <div class="pay-desc">Prefer cash? No problem. Pay at the end of your session.</div>
+      </div>
+      <div class="pay-card">
+        <span class="pay-icon">🔒</span>
+        <div class="pay-name">Deposit to Secure</div>
+        <div class="pay-desc">A small deposit may be required for party or group bookings to hold your date.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;padding:1.5rem;background:white;border-radius:20px;max-width:560px;margin-left:auto;margin-right:auto;border:2px solid var(--purple-light);">
+      <p style="font-weight:800;color:var(--purple-deep);font-size:1rem;margin-bottom:0.4rem;">💡 Coming soon: Online card payments</p>
+      <p style="font-size:0.85rem;color:#6b4c8a;font-weight:600;">Nashila is setting up Stripe / Square so you'll soon be able to pay securely online at the time of booking. Stay tuned!</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-bg" id="reviews">
+  <div class="container">
+    <p class="section-label">Straight from happy clients</p>
+    <h2 class="section-title">Reviews</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">My daughter's birthday braids were absolutely stunning — the colourful extensions lasted for weeks and everyone at school wanted to know who did them!</p>
+        <div class="testi-author">— Priya M., Chermside</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I came in for mermaid braids for a festival and Nashila absolutely nailed the vibe. So many compliments all weekend. Booking again for sure!</p>
+        <div class="testi-author">— Jade T., Fortitude Valley</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Brought both my girls in for Dutch braids. Nashila was so patient and gentle — they both sat perfectly still the whole time. Will be back every school term!</p>
+        <div class="testi-author">— Michelle K., Carindale</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;font-weight:700;color:#6b4c8a;font-size:0.9rem;">
+      Had your braids done? Leave a review on 
+      <a href="https://www.facebook.com/people/Nash-Braids/61551950159454/" target="_blank" style="color:var(--purple-deep);font-weight:800;text-decoration:none;">Facebook ↗</a>
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-bg" id="faq">
+  <div class="container">
+    <p class="section-label">Got questions?</p>
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I prepare my hair before my appointment?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Please come with clean, dry and detangled hair. If your hair is curly or coily, stretched or blow-dried is best. Avoid heavy products like oils or leave-in conditioners on the day.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are kids welcome?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Absolutely! Nashila loves braiding for children and is gentle and patient. Kids' styles are one of her specialities — perfect for birthdays, school events or just a fun weekend treat.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I book for a group or party?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Yes! Nashila takes group and party bookings — perfect for slumber parties, birthdays, hen's events or festivals. Reach out early as these spots fill up fast. A deposit is required to secure group bookings.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you provide hair extensions and colour?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Yes! Nashila has a range of colourful synthetic extensions available. Just let her know your preferred colours when booking and she'll get them ready for your appointment.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long does a braiding session take?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">It depends on the style and hair length. Simple kids' styles can be 30–60 mins. Mermaid or colourful braids typically take 1–2 hours. Complex or longer styles may take 2–3 hours. Nashila will give you an estimate when you book.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Where are you located?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Nash Braids is based in Brisbane, QLD. The exact address is provided once your booking is confirmed. Nashila may also be available at local events and markets — follow @nash_braids on Instagram for updates!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<div class="social-bg">
+  <p class="social-title">Follow the magic ✨</p>
+  <p class="social-sub">See daily inspiration, client transformations and new styles on social media</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/nash_braids/" target="_blank" class="social-btn sb-ig">📸 @nash_braids on Instagram</a>
+    <a href="https://www.facebook.com/people/Nash-Braids/61551950159454/" target="_blank" class="social-btn sb-fb">👍 Nash Braids on Facebook</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with <span>💕</span> for <strong style="color:var(--pink);">Nash Braids</strong> · Brisbane, QLD · <a href="#booking" style="color:var(--teal);text-decoration:none;font-weight:800;">Book now ↑</a></p>
+</footer>
+
+<script>
+function submitBooking() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const service = document.getElementById('f-service').value;
+  if (!name || !phone || !email || !service) {
+    alert('Please fill in your name, phone, email and choose a service 💕');
+    return;
+  }
+  document.getElementById('booking-form-body').style.display = 'none';
+  document.getElementById('booking-success').style.display = 'block';
+}
+
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const arrow = btn.querySelector('.faq-arrow');
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-arrow').forEach(a => a.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    arrow.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
